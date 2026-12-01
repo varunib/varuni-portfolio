@@ -185,12 +185,14 @@ nav a:hover,nav a:focus-visible{color:var(--text);background:rgba(255,255,255,.0
 /* ── ABOUT ── */
 .about-section h2{font-size:clamp(32px,4.5vw,54px);font-weight:800;line-height:1.1;letter-spacing:-.05em;margin-bottom:24px}
 .about-section h2 em{font-style:italic;font-family:Georgia,serif;color:var(--accent)}
-.about-grid{display:grid;grid-template-columns:1fr 340px;gap:60px;align-items:start;margin-top:40px}
+.about-grid{display:grid;grid-template-columns:minmax(0,960px);align-items:start;margin-top:40px}
+.about-pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.pillar-card{min-width:0;padding:20px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius)}
+.pillar-icon{margin-bottom:12px;font-size:20px;line-height:1}
+.pillar-content h4{margin-bottom:8px;font-family:'Space Grotesk','Inter',system-ui,sans-serif;font-size:15px;line-height:1.4;color:var(--text)}
+.pillar-content p{margin-bottom:0;font-size:13px;line-height:1.7}
 .about-text p{font-size:15px;color:var(--text-muted);line-height:1.8;margin-bottom:16px}
 .about-actions{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
-.about-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;gap:0}
-.about-stat{padding:14px 0;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:4px}
-.about-stat:last-child{border-bottom:none}
 .stat-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--text-dim);text-transform:uppercase}
 .stat-value{font-size:13px;font-weight:600;color:var(--text)}
 .stat-value a{color:var(--accent)}
@@ -480,7 +482,6 @@ nav a:hover,nav a:focus-visible{color:var(--text);background:rgba(255,255,255,.0
 .project-content{padding:30px;display:flex;flex-direction:column;gap:14px;flex:1}
 .project-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .project-category{font-family:'DM Mono',monospace;font-size:11px;font-weight:500;letter-spacing:.07em;color:#f3b465;text-transform:uppercase}
-.project-status{font-family:'DM Mono',monospace;font-size:10px;color:#c4ccda;background:rgba(255,255,255,.04);border:1px solid var(--border);padding:4px 9px;border-radius:4px}
 .project-content h3{font-size:clamp(20px,2vw,23px);font-weight:700;letter-spacing:-.035em;color:var(--text);line-height:1.25}
 .project-content p{font-size:14px;color:#b1bac9;line-height:1.75;flex:1}
 .project-tags{display:flex;flex-wrap:wrap;gap:8px}
@@ -599,8 +600,11 @@ a.contact-card-value:hover{color:#f3b465}
 
 /* ── RESPONSIVE ── */
 @media(max-width:900px){
-  .about-grid{grid-template-columns:1fr}
-  .about-card{display:none}
+  .about-grid{grid-template-columns:minmax(0,1fr)}
+  .about-pillars{grid-template-columns:1fr}
+  .pillar-card{display:grid;grid-template-columns:28px minmax(0,1fr);gap:0 12px;padding:16px}
+  .pillar-icon{grid-row:1 / span 2;margin:2px 0 0}
+  .pillar-content h4{margin-bottom:4px}
   .skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .timeline-item{grid-template-columns:1fr;gap:12px}
   .timeline-meta{flex-direction:row;align-items:center}
@@ -623,6 +627,9 @@ a.contact-card-value:hover{color:#f3b465}
   .hero h1{font-size:clamp(52px,13vw,72px)}
   .hero-role{font-size:16px}
   .hero-cta{flex-direction:column;align-items:flex-start}
+  .about-text h2 br{display:none}
+  .about-pillars{gap:12px}
+  .pillar-card{grid-template-columns:24px minmax(0,1fr);gap:0 10px;padding:14px}
   .skills-heading{align-items:flex-start;flex-direction:column;gap:12px;margin-bottom:28px}
   .skills-grid{grid-template-columns:minmax(0,1fr);gap:12px}
   .skill-group{padding:18px}
